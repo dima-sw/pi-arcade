@@ -10,7 +10,7 @@ Raspberry Pi Zero 2 W · Batocera · a custom Python gamepad · I2S sound · a l
 [![OS](https://img.shields.io/badge/OS-Batocera%2043.1-5c2d91)](https://batocera.org/)
 [![Language](https://img.shields.io/badge/code-Python%203-3776ab)](scripts/gamepad_gpio.py)
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
-[![Status](https://img.shields.io/badge/status-it%20actually%20works-success)](docs/04-build-log.md)
+[![Status](https://img.shields.io/badge/status-it%20actually%20works-success)](#)
 
 </div>
 
@@ -20,7 +20,7 @@ Raspberry Pi Zero 2 W · Batocera · a custom Python gamepad · I2S sound · a l
 
 It's a homemade arcade stick that thinks it's a PlayStation. Under the hood there's a **Raspberry Pi Zero 2 W** running **Batocera**, fourteen physical buttons wired straight to the GPIO header, a real **joystick**, and a small **I2S amplifier** so it can go *bleep bloop* out loud. The buttons talk to the system through a **tiny custom Python script** (because the built-in driver refused to give us L2 and R2, and this is a PlayStation project — you do not ship a PlayStation project without L2 and R2).
 
-The whole thing lives in a **laser-cut plywood case** you can make yourself, with an external drawing-tablet monitor doing display duty.
+The whole thing lives in a **laser-cut plywood case** you can make yourself, with an external HDMI monitor doing display duty.
 
 > **Fair warning:** the Pi Zero 2 W is a wonderful little chip that costs less than a pizza. It will run NES, SNES, Genesis, arcade, and Game Boy titles all day long. It will *also* run PS1 — right up until *Gran Turismo* asks it politely to reconsider its life choices. Manage your expectations and you'll have a blast.
 
@@ -35,7 +35,7 @@ The whole thing lives in a **laser-cut plywood case** you can make yourself, wit
 - [Wiring / GPIO map](#wiring--gpio-map)
 - [The software](#the-software)
 - [The case](#the-case-laser-cut-plywood)
-- [The journey](#the-journey-aka-what-went-wrong)
+- [Design notes (skip our detours)](#design-notes-skip-our-detours)
 - [Documentation](#full-documentation)
 - [Credits & license](#credits)
 
@@ -48,7 +48,6 @@ The whole thing lives in a **laser-cut plywood case** you can make yourself, wit
 - 🔊 **Real sound** via a MAX98357A I2S amplifier and a 3 W speaker (no crackly headphone-jack nonsense).
 - 🆘 **PC-free combos** — `Select + L2` quits a game, `Select + R2` reboots. The console is fully self-sufficient.
 - 🪵 **Laser-cut wooden case** — full dimensioned design, finger-jointed, fits a 400 × 400 mm laser bed.
-- 📚 **A brutally honest build log** — including the display saga that ate three days (spoiler: physics won).
 
 ---
 
@@ -56,7 +55,7 @@ The whole thing lives in a **laser-cut plywood case** you can make yourself, wit
 
 ```
                     ┌─────────────────────────────┐
-   External monitor │   Huion GT-191 (HDMI)       │
+   External monitor │   HDMI display              │
    on its own stand │   EmulationStation UI       │
                     └──────────────┬──────────────┘
                                    │ mini-HDMI → HDMI
@@ -91,7 +90,7 @@ The whole thing lives in a **laser-cut plywood case** you can make yourself, wit
 | **Wires / terminal blocks / jumpers** | No breadboard in the final build — screw terminals or solder. |
 | **5V / 2A power supply** + micro-USB | Feed the **PWR** port, not the data one. |
 | **Plywood / MDF, 3 mm** | For the [laser-cut case](hardware/case/). |
-| **A monitor** | The build used a Huion GT-191 drawing tablet (HDMI, has its own stand). Any HDMI screen works. |
+| **An HDMI monitor** | Any HDMI screen with its own stand. (The Pi's port is **mini-HDMI** — get a mini-HDMI → HDMI adapter.) |
 
 Full details with part quirks: [`docs/01-hardware.md`](docs/01-hardware.md).
 
@@ -185,7 +184,7 @@ Two files. That's the whole input system.
 
 Runtime deps are already on Batocera 43.x: `python3`, `python-gpiod` v2.x, `python-evdev`. Nothing to install.
 
-Why not the built-in driver? See the [build log](docs/04-build-log.md) — short version: it has a hard-coded pinout, no L2/R2, and known "reads only 2–3 buttons" bugs on Batocera 41–43. We politely declined.
+**Why not the built-in GPIO driver?** Batocera's `mk_arcade_joystick_rpi` has a **hard-coded pinout**, gives you only **12 buttons (no L2/R2)**, and has known "reads only 2–3 buttons" bugs on Batocera 41–43. The custom script sidesteps all of it. Just remember to disable the stock one (`controllers.gpio.enabled 0`) so they don't fight over the pins.
 
 ---
 
@@ -204,16 +203,14 @@ Full dimensioned notes, hole sizes, and laser kerf tips: [`hardware/case/README.
 
 ---
 
-## The journey (aka: what went wrong)
+## Design notes (skip our detours)
 
-Every good build is 20% building and 80% detective work. The full, unabridged saga is in the **[build log](docs/04-build-log.md)**, but here are the greatest hits:
+We tried a few things that didn't pan out so you don't have to. Follow the build as documented and you'll avoid these:
 
-- 🎥 **A security camera cosplayed as the Raspberry Pi** for an entire evening. Same Wi-Fi chip vendor, answered every ping, sat at the IP we were SSHing into. The Pi was off the whole time. Trust nothing; verify by pulling the plug.
-- 🖥️ **The SPI display saga.** Three days, three drivers (`fbcp` → `fbtft` → `mipi-dbi-spi`). We got it *fully working*... and then learned that a tiny SPI screen pushes about 3 fps at full frame. Physics: undefeated. We switched to HDMI and moved on with our dignity mostly intact.
-- 🔇 **Silent audio** that turned out to be PipeWire quietly routing everything to a "Dummy Output." The speaker was fine. The software just needed a stern talking-to.
-- 🔀 **"Select goes right"** and other haunted-controller behavior — all traced back to that one built-in driver with its immovable pinout.
-
-If you're building your own, [`docs/05-troubleshooting.md`](docs/05-troubleshooting.md) is the file that saves your weekend.
+- **🖥️ Don't drive a small SPI TFT screen for gaming.** It *can* be made to work (via `mipi-dbi-spi`/DRM), but SPI bandwidth caps a full frame at roughly **3 fps** — fine for menus, useless for emulation. Use an **HDMI monitor**. This is a physics limit, not a config you can tweak away.
+- **🖼️ Put the monitor on its own stand.** A heavy screen mounted to the console flexes 3 mm plywood and tips it over. A freestanding HDMI monitor keeps its weight off the box entirely.
+- **🎮 Don't fight the stock GPIO driver.** Use the custom Python gamepad ([above](#the-software)) — it's the whole reason L2/R2 exist and the buttons aren't scrambled.
+- **🔌 Feed the PWR port with a real 5V/2A wall supply.** A PC USB port can brown out once the display and amp draw current (watch for the undervoltage lightning-bolt icon).
 
 ---
 
@@ -224,12 +221,10 @@ If you're building your own, [`docs/05-troubleshooting.md`](docs/05-troubleshoot
 | [`docs/01-hardware.md`](docs/01-hardware.md) | Every component, with the quirks that matter. |
 | [`docs/02-software-setup.md`](docs/02-software-setup.md) | Batocera install → Wi-Fi → BIOS → games → controller mapping. |
 | [`docs/03-audio.md`](docs/03-audio.md) | Getting the MAX98357A I2S amp to make noise. |
-| [`docs/04-build-log.md`](docs/04-build-log.md) | The full chronological story, dates and all. |
 | [`docs/05-troubleshooting.md`](docs/05-troubleshooting.md) | Symptom → cause → fix, plus a command cheat-sheet. |
 | [`hardware/case/README.md`](hardware/case/README.md) | Laser-cut case dimensions & cut notes. |
 | [`hardware/3d-printing/README.md`](hardware/3d-printing/README.md) | Which STLs to print and where to get them. |
 | [`hardware/wiring/README.md`](hardware/wiring/README.md) | The GPIO map as a standalone reference. |
-| [`firmware/README.md`](firmware/README.md) | The archived SPI-display experiment, for the brave. |
 
 ---
 

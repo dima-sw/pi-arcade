@@ -46,7 +46,7 @@ netsh wlan show profile name="YourNetwork" key=clear
    ```bash
    ssh root@batocera        # or ssh root@<IP>   — password: linux
    ```
-   > ⚠️ Verify you're actually talking to the Pi and not some other device on the network. See the [build log](04-build-log.md) for the evening we spent SSHing into a security camera. Confirm by MAC address *and* by physically powering the Pi off.
+   > ⚠️ Make sure you're actually talking to the Pi and not another device on your network (a camera, a smart plug — anything can answer a ping). Confirm by MAC address *and* by powering the Pi off: if that IP still responds, it isn't the Pi.
 
 ---
 

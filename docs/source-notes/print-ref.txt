@@ -1,2 +1,0 @@
-buttons: https://www.thingiverse.com/thing:6052237
-speaker: https://www.printables.com/model/1212645-40mm-speaker-enclosure/files

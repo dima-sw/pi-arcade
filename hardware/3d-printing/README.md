@@ -26,12 +26,4 @@ If you want to remix or find alternatives:
 - [Thingiverse](https://www.thingiverse.com/)
 - [Cults3D](https://cults3d.com/)
 
-### Handheld references (from the earlier handheld concept)
-
-The project briefly aimed at a Game Boy-style handheld before becoming an arcade console. If you go that route, these are excellent starting-point cases:
-
-- **PiGRRL Zero** (Adafruit) — Pi Zero + small SPI screen + 14 printed buttons, landscape. `dpad.stl`, `buttons.stl`, `shoulder-button.stl`, `case-top.stl`, `case-bot.stl`. CC BY-SA. Guide: [learn.adafruit.com/pigrrl-zero](https://learn.adafruit.com/pigrrl-zero).
-- **Pirakeet / Pirakeet V2** (Thingiverse) — compact, made for the Pi Zero (80 × 104 mm).
-- **Pocket PiGRRL** (Adafruit) — great slicer/material reference.
-
-> Tip: grab the CAD source (Fusion 360 / STEP), not just the STL mesh — Adafruit often publishes it on GitHub, and it's far easier to resize a screen window or move button holes in CAD than in a mesh.
+> Tip: when remixing a cap or enclosure, grab the CAD source (Fusion 360 / STEP) if it's published, not just the STL mesh — it's far easier to resize a hole or move a button in CAD than in a mesh.

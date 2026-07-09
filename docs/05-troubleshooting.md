@@ -22,21 +22,18 @@ Symptom → cause → fix. These are all real problems from the build, not hypot
 | No volume slider works | MAX98357A has no ALSA mixer | Normal — volume is software-side upstream |
 | `aplay` says "Invalid argument" | PipeWire owns the card | Test with `pw-play` / `paplay` instead |
 
-## Display (only relevant if you attempt the archived SPI screen)
+## Display
 
 | Symptom | Cause | Fix |
 |---|---|---|
-| `fbcp` won't compile (`bcm_host.h` missing) | DispmanX deprecated on modern OSes | Don't use fbcp; use `mipi-dbi-spi` (DRM) |
-| Image shifted a quarter-screen | `fbtft`'s rigid geometry | Switch to `mipi-dbi-spi` |
-| `fb_ili9341` hijacks the panel | `compatible=ili9341` name collision with old fbtft | Rename the compatible to `ili9341bat` |
-| Firmware `.bin` vanishes after reboot | `/lib/firmware` is volatile on Batocera | Keep it in `/userdata` and copy it back via `custom.sh` |
-| Screen freezes during PS1 | SPI bandwidth can't push full frames (~3 fps) | This is physics. Use HDMI. |
+| No video on first boot | Wrong adapter | The Pi's port is **mini-HDMI** — you need a mini-HDMI → HDMI adapter (not USB-C, not full-size) |
+| Considering a small SPI TFT? | SPI bandwidth caps a full frame at ~3 fps | Don't, for gaming. Use an HDMI monitor — this is a physics limit, not a config you can fix |
 
 ## Network / access
 
 | Symptom | Cause | Fix |
 |---|---|---|
-| SSH refused at the "Pi's" IP | You're talking to a *different* device (a camera, in our case) | Verify by MAC **and** by powering the Pi off — if it still pings, it's not the Pi |
+| SSH refused at the "Pi's" IP | You're talking to a *different* device on the network (a camera, a smart plug, etc.) | Verify by MAC **and** by powering the Pi off — if it still pings, it's not the Pi |
 | microSD card reader shows Code 43 | Faulty USB adapter | Use the laptop's built-in SD slot |
 | Windows won't open the SD after flashing | ext4 partition, unreadable by Windows | Normal — don't format. Only the small FAT BATOCERA partition is visible |
 

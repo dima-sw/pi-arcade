@@ -65,4 +65,6 @@ The Pi Zero 2 W dissipates 1–2 W — natural convection is plenty (low intake,
 
 ## Monitor stand (optional)
 
-The reference build uses a Huion GT-191 tablet (~3.3 kg) that has **its own adjustable stand**, so nothing hangs off the console — the simplest, tip-proof option. An integrated VESA-mount stand was designed as an alternative (legs extending ≥ 100 mm behind the case to prevent backward tipping, doubled 6 mm uprights so 3 mm ply doesn't flex under the weight) but the freestanding monitor won.
+Use a **freestanding HDMI monitor with its own stand** — the simplest, tip-proof option, with none of the screen's weight on the console.
+
+> Avoid mounting a heavy monitor to the case. 3 mm plywood flexes under a few kilos on a lever arm and the whole thing tips. If you *must* integrate a screen mount, extend the legs ≥ 100 mm behind the case (against backward tipping) and double the uprights to 6 mm so they don't flex — but a monitor on its own stand sidesteps all of it.

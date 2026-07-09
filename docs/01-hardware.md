@@ -8,7 +8,7 @@ Everything that goes into the box, and the quirks that will bite you if you igno
 
 - Needs the **40-pin header soldered on** (some Zero 2 W boards ship bare).
 - Power goes into the **PWR** micro-USB port — *not* the data one next to it.
-- Video is **mini-HDMI** (the small one). Not micro-HDMI, not USB-C. Get the right adapter (see the build log for the shopping tragedy).
+- Video is **mini-HDMI** (the small one). Not micro-HDMI, not USB-C, not full-size HDMI. Buy a mini-HDMI → HDMI adapter specifically.
 - Only speaks **2.4 GHz** Wi-Fi.
 
 ## Storage
@@ -44,7 +44,9 @@ Everything that goes into the box, and the quirks that will bite you if you igno
 
 ## The display
 
-The reference build uses a **Huion Kamvas GT-191** drawing tablet as the monitor: 19.5", 1080p, HDMI, and — crucially — it has **its own adjustable stand**, so none of its ~3.3 kg hangs off the console. Any HDMI monitor works. (There's a whole abandoned sub-project about driving a tiny SPI screen directly from the Pi — see [`firmware/README.md`](../firmware/README.md). Short version: don't, for gaming.)
+Use any **HDMI monitor that has its own stand**, so none of its weight hangs off the console. The Pi's port is **mini-HDMI** — you need a mini-HDMI → HDMI adapter (not USB-C, not full-size HDMI).
+
+> 🖥️ **Don't try to drive a small SPI TFT screen directly from the Pi for gaming.** It can be made to work, but SPI bandwidth caps a full frame at ~3 fps — fine for menus, useless for emulation. Go HDMI and don't look back.
 
 ---
 
