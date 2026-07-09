@@ -1,0 +1,26 @@
+# OS cruft
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors
+.vscode/
+.idea/
+*.swp
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Claude Code local settings
+.claude/
+
+# BIOS & ROMs — never commit these (copyright)
+*.bin
+*.chd
+*.cue
+*.iso
+*.img
+*.img.gz
+!firmware/**/*.bin
